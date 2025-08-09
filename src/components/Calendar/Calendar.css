@@ -1,0 +1,210 @@
+.calendar {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.calendar-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.calendar-grid {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background-color: #f9fafb;
+}
+
+.weekday {
+  padding: 0.75rem;
+  text-align: center;
+  font-weight: 500;
+  color: #6b7280;
+  border-right: 1px solid #e5e7eb;
+  font-size: 0.875rem;
+}
+
+.weekday:last-child {
+  border-right: none;
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-day {
+  min-height: 120px;
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  position: relative;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-day:nth-child(7n) {
+  border-right: none;
+}
+
+.calendar-day:hover {
+  background-color: #f3f4f6;
+}
+
+.calendar-day.selected {
+  background-color: #dbeafe;
+  border-color: #3b82f6;
+}
+
+.calendar-day.today {
+  background-color: #fef3c7;
+}
+
+.calendar-day.other-month {
+  color: #9ca3af;
+  background-color: #f9fafb;
+}
+
+.day-number {
+  padding: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #374151;
+}
+
+.calendar-day.other-month .day-number {
+  color: #9ca3af;
+}
+
+.calendar-day.today .day-number {
+  background-color: #3b82f6;
+  color: white;
+  border-radius: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+
+.tasks-container {
+  flex: 1;
+  padding: 0 0.25rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.task-bar {
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 0.625rem;
+  color: white;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.task-bar:hover {
+  opacity: 1 !important;
+}
+
+/* Drag and Drop Styles */
+.draggable-task {
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 0.625rem;
+  color: white;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  cursor: grab;
+  transition: all 0.2s ease;
+  margin-bottom: 2px;
+}
+
+.draggable-task:hover {
+  opacity: 1 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.draggable-task:active {
+  cursor: grabbing;
+}
+
+.droppable-day {
+  min-height: 100%;
+}
+
+.droppable-day.drag-over {
+  background-color: rgba(59, 130, 246, 0.1);
+  border: 2px dashed #3b82f6;
+}
+
+.drag-overlay-task {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #3b82f6;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 500;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+}
+
+/* Task Resize Handles */
+.draggable-task {
+  position: relative;
+}
+
+.resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  cursor: col-resize;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.6);
+  border-radius: 2px;
+}
+
+.resize-start {
+  left: 0;
+}
+
+.resize-end {
+  right: 0;
+}
+
+.draggable-task:hover .resize-handle {
+  opacity: 1;
+}
+
+.resize-handle:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+}
